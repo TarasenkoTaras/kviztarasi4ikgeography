@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Збережемо Природу Разом — TARASI4IK</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2ecc71; /* Зелений */
+            --bg-start: #1e3c72; /* Початковий колір градієнта (синій) */
+            --bg-end: #2a5298; /* Кінцевий колір градієнта */
+            --light: #ecf0f1;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: white;
+            position: relative;
+        }
+
+        /* Унікальний підпис автора */
+        .author-tag {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 2px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 700px;
+            background: rgba(255, 255, 255, 0.08); /* Скляний ефект */
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 50px 40px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            position: relative;
+        }
+
+        /* Анімації */
+        .fade-in { animation: fadeIn 0.6s ease forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .slide-out { animation: slideOut 0.5s ease forwards; }
+        @keyframes slideOut { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(-100px); } }
+
+        /* Презентація: приховування/показ слайдів */
+        #presentation .slide { display: none; }
+        #presentation .slide.active { display: block; }
+
+        h2 { font-size: 2.5rem; margin-bottom: 25px; color: var(--primary); font-weight: 700; }
+        p { font-size: 1.2rem; line-height: 1.6; margin-bottom: 35px; }
+
+        .btn-group { display: flex; justify-content: center; gap: 20px; }
+        
+        button {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: 0.3s all ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-next { background: var(--primary); color: white; box-shadow: 0 5px 15px rgba(46, 204, 113, 0.3); }
+        .btn-next:hover { background: #27ae60; transform: scale(1.03); }
+        .btn-prev { background: rgba(255,255,255,0.15); color: white; }
+        .btn-prev:hover { background: rgba(255,255,255,0.25); }
+
+        /* Квіз */
+        #quiz { display: none; }
+        .options { display: grid; gap: 15px; margin-top: 25px; }
+        .option-btn {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: left;
+            font-size: 1.1rem;
+            transition: 0.2s;
+        }
+        .option-btn:hover { background: rgba(46, 204, 113, 0.25); border-color: var(--primary); }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 6px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            border-radius: 6px;
+            transition: 0.6s ease;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Авторський підпис збоку згори -->
+<div class="author-tag">By:TARASI4IK</div>
+
+<div class="container" id="main-container">
+    
+    <!-- Блок Презентації (7 слайдів) -->
+    <div id="presentation">
+        <div class="slide active fade-in">
+            <h2>Привіт, Еко-герою! 🌿</h2>
+            <p>Природа — це наш дім. Сьогодні ми дізнаємося, як маленькі кроки рятують цілу планету. Готовий до подорожі?</p>
+        </div>
+        <div class="slide fade-in">
+            <h2>1. Сортування сміття ♻️</h2>
+            <p>Пластик розкладається понад 400 років. Розділяючи відходи, ми даємо речам друге життя.</p>
+        </div>
+        <div class="slide fade-in">
+            <h2>2. Економія води 💧</h2>
+            <p>Лише 1% води на Землі придатний для пиття. Закривай кран, поки чистиш зуби — це береже 15 літрів на хвилину!</p>
+        </div>
+        <div class="slide fade-in">
+            <h2>3. Відмова від пластику 🛍️</h2>
+            <p>Заміни пластикові пакети на стильні еко-сумки. Твоя авоська — це мінус 300 пакетів у океані щороку.</p>
+        </div>
+        <div class="slide fade-in">
+            <h2>4. Енергозбереження 💡</h2>
+            <p>Вимикай світло, коли виходиш з кімнати. Використовуй LED-лампи — вони споживають у 10 разів менше енергії.</p>
+        </div>
+        <div class="slide fade-in">
+            <h2>5. Саджай дерева 🌳</h2>
+            <p>Одне дерево виробляє кисень для двох людей. Це найкращий фільтр повітря, створений природою.</p>
+        </div>
+        <div class="slide fade-in">
+            <h2>Ти готовий до перевірки? 🚀</h2>
+            <p>Ми пройшли короткий курс. Тепер давай перевіримо твої знання в інтерактивному квізі!</p>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-prev" onclick="changeSlide(-1)" id="prevBtn" style="visibility: hidden;">Назад</button>
+            <button class="btn-next" onclick="changeSlide(1)" id="nextBtn">Далі</button>
+        </div>
+    </div>
+
+    <!-- Блок Квізу (10 питань) -->
+    <div id="quiz" class="fade-in">
+        <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+        <h2 id="question-text">Питання</h2>
+        <div class="options" id="options-container">
+            <!-- Кнопки варіантів будуть тут -->
+        </div>
+    </div>
+
+    <!-- Результат -->
+    <div id="result" style="display: none;" class="fade-in">
+        <h2>Твій результат! 🎉</h2>
+        <p id="score-text" style="font-size: 1.5rem;"></p>
+        <button class="btn-next" onclick="location.reload()">Спробувати ще раз</button>
+    </div>
+</div>
+
+<script>
+    // --- Логіка презентації ---
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function changeSlide(step) {
+        // Видаляємо клас активності з поточного слайда
+        slides[currentSlide].classList.remove('active');
+        currentSlide += step;
+
+        // Якщо слайди закінчилися, запускаємо квіз
+        if (currentSlide >= slides.length) {
+            startQuiz();
+            return;
+        }
+
+        // Показуємо новий слайд
+        slides[currentSlide].classList.add('active');
+        
+        // Керуємо кнопками
+        prevBtn.style.visibility = (currentSlide === 0) ? 'hidden' : 'visible';
+        nextBtn.innerText = (currentSlide === slides.length - 1) ? "Почати квіз!" : "Далі";
+    }
+
+    // --- Логіка Квізу ---
+    const questions = [
+        { q: "Скільки часу розкладається пластикова пляшка?", a: ["10 років", "100 років", "450 років", "1 рік"], correct: 2 },
+        { q: "Який колір контейнера для паперу зазвичай?", a: ["Зелений", "Синій", "Жовтий", "Червоний"], correct: 1 },
+        { q: "Скільки води можна зекономити, закривши кран під час гоління чи чищення зубів?", a: ["1 літр", "5 літрів", "до 15 літрів", "не економиться"], correct: 2 },
+        { q: "Що найкраще зробити зі старими батарейками?", a: ["Викинути в смітник", "Закопати", "Здати в пункт прийому", "Спалити"], correct: 2 },
+        { q: "Який транспорт найбільш екологічний?", a: ["Автомобіль", "Велосипед", "Автобус", "Літак"], correct: 1 },
+        { q: "Для чого потрібно сортувати сміття?", a: ["Це модно", "Для переробки", "Щоб було більше баків", "Не потрібно сортувати"], correct: 1 },
+        { q: "Що таке еко-сумка?", a: ["Сумка з паперу", "Багаторазова сумка з тканини", "Сумка, що світиться", "Дорога сумка"], correct: 1 },
+        { q: "Які лампи економлять найбільше енергії?", a: ["Звичайні", "Галогенні", "Світлодіодні (LED)", "Неонові"], correct: 2 },
+        { q: "Як дерева допомагають місту?", a: ["Просто красиво", "Охолоджують повітря і очищують його", "Заважають машинам", "Створюють тінь для сну"], correct: 1 },
+        { q: "Яка головна мета екологічного способу життя?", a: ["Зберегти гроші", "Зберегти планету для нащадків", "Купувати менше їжі", "Стати відомим"], correct: 1 }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    function startQuiz() {
+        document.getElementById('presentation').style.display = 'none';
+        document.getElementById('quiz').style.display = 'block';
+        showQuestion();
+    }
+
+    function showQuestion() {
+        if (currentQuestion >= questions.length) {
+            showResult();
+            return;
+        }
+
+        const qData = questions[currentQuestion];
+        const container = document.getElementById('options-container');
+        document.getElementById('question-text').innerText = qData.q;
+        container.innerHTML = '';
+        
+        // Оновлення прогрес-бару
+        document.getElementById('progress').style.width = `${((currentQuestion) / questions.length) * 100}%`;
+
+        // Створюємо кнопки з варіантами
+        qData.a.forEach((opt, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn fade-in';
+            btn.innerText = opt;
+            btn.onclick = () => checkAnswer(index);
+            container.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(idx) {
+        // Перевіряємо відповідь
+        if (idx === questions[currentQuestion].correct) {
+            score++;
+        }
+        
+        const container = document.getElementById('quiz');
+        
+        // Анімація виходу перед наступним питанням
+        container.classList.add('slide-out');
+
+        setTimeout(() => {
+            currentQuestion++;
+            container.classList.remove('slide-out');
+            showQuestion();
+        }, 500); // Затримка 0.5 сек для анімації
+    }
+
+    function showResult() {
+        document.getElementById('quiz').style.display = 'none';
+        const resDiv = document.getElementById('result');
+        resDiv.style.display = 'block';
+        document.getElementById('score-text').innerText = `Твій результат: ${score} з 10 балів! ${score > 7 ? 'Ти справжній Еко-Воїн! 🌟' : 'Чудова спроба! Спробуй дізнатися більше. 🌱'}`;
+    }
+</script>
+
+</body>
+</html>
